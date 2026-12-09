@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: prompt-injection-detector
+
+server:
+  port: 8080
+
+promptguard:
+  # A prompt is blocked when its riskScore is >= this value (0-100).
+  threshold: 50
+  # Rule ids to switch off without a code change, e.g. [OB-002].
+  disabled-rules: []
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    # Prompt text must never be logged at INFO; DEBUG on this logger is the only place rule ids appear per match.
+    com.mohan.promptguard: INFO

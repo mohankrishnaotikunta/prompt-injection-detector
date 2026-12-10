@@ -217,3 +217,7 @@ Future work, roughly in order of payoff:
 4. **Per-tenant rule config**: different thresholds, disabled rules and custom patterns per client.
 5. Homoglyph folding, multilingual patterns, and decoding of common encodings before matching.
 6. Evaluation on a labelled dataset, reporting precision and recall instead of hand-picked examples.
+
+## License
+
+[MIT](LICENSE)

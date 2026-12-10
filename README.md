@@ -1,5 +1,7 @@
 # prompt-injection-detector
 
+[![CI](https://github.com/mohankrishnaotikunta/prompt-injection-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/mohankrishnaotikunta/prompt-injection-detector/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A small Spring Boot service that sits **in front of an LLM** and scores each prompt for prompt-injection and jailbreak attempts before the model ever sees it. It normalises the text (case, Unicode, zero-width characters, whitespace), runs 14 independent detection rules over it, combines the hits into a 0-100 risk score, and tells the caller whether to block. Every match is reported with its rule id and its exact position in the original prompt, so a calling application can log, explain or redact precisely. There is no database and no network call; the rules are code, the threshold is configuration, and a typical prompt is analysed in about a millisecond once the JVM is warm.
 
 > This is a fast first line of defence, not a complete one. See [Limitations & future work](#limitations--future-work).
